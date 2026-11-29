@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
-
+import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -20,8 +20,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-s2y#p-or=p0_x!*)2jssu9u!+$3adg3&!rca*(o8^8hbn)yp+s'
-
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+DEBUG = False
+ALLOWED_HOSTS = ['Marcopro.pythonanywhere.com']
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
@@ -120,8 +121,4 @@ STATIC_URL = 'static/'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+MAILERS = {}
