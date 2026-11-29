@@ -1,3 +1,7 @@
-from django.shortcuts import render
+from django.http import HttpResponse
 
-# Create your views here.
+def home(request):
+    return HttpResponse(
+        "<h1>¡AgroDjango está funcionando!</h1>"
+        "<p>Mi proyecto Django está desplegado correctamente.</p>"
+    )
